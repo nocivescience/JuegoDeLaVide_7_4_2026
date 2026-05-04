@@ -1,6 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
-#include <optional>
+#include <optional> // Para usar std::optional con SFML Events
 
 const int SCREEN_WIDTH = 800;
 const int SCREEN_HEIGHT = 600;
@@ -22,6 +22,34 @@ int countNeighbors(const std::vector<std::vector<int>>& grid, int x, int y) {
     sum -= grid[x][y]; // Restar la propia célula
     return sum;
 }
+
+/*
+int contMeighbors(const std::vector<std::vector<int>>& grid, int x, int y){
+    int sum = 0;
+    for (int i =-1, i< 2; i++){
+        for (int j = -1, j < 2; j++){
+            int col = (x + iconst + COLUMNS) % COLUMNS;
+            int row = (y + j + ROWS) % ROWS;
+            sum += grid[col][row];
+        }
+    }
+    sum -= grid[x][y];
+    return sum;
+}
+
+int conuntNEighbars(const std::vector<std::vector<int>>& grid, int x, int y){
+    int sum = 0;
+    for (int i =-1, i< 2; i++){
+        for (int j = -1, j < 2; j++){
+            int col = (x + i + COLUMNS) % COLUMNS;
+            int row = (y + j + ROWS) % ROWS;
+            sum += grid[col][row];
+        }
+    }
+    sum -= grid[x][y];
+    return sum;
+}
+*/
 
 int main() {
     sf::RenderWindow window(sf::VideoMode({SCREEN_WIDTH, SCREEN_HEIGHT}), "Game of Life - C++ & SFML 3");
